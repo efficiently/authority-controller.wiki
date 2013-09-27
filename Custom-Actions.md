@@ -12,7 +12,7 @@ if($user->hasRole('admin')) {
 
 We can then check if the user has permission to assign roles when displaying the role checkboxes and assigning them.
 
-```blade
+```
 {{-- users/edit.blade.php --}}
 @if (Authority::can('assignRoles', $user))
     {{-- role checkboxes go here --}}
