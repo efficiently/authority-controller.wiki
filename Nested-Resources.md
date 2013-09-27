@@ -131,13 +131,13 @@ $this->allow('manage', 'Task', function($self, $project) {
 
 This means you will need to have a project tied to the tasks which you pass into here. For example, if you are checking if the user has permission to create a new task, do that by building it through the project.
 
-```blade
+```
 @if (Authority::can('create', $project->tasks()->save($task)->project))
 ```
 
 It's also possible to check permission through an association like this.
 
-```blade
+```
 @if (Authority::can('read', ['Task' => $project]))
 ```
 
