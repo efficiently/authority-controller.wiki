@@ -1,4 +1,4 @@
-What do you do when permissions you defined in the Authority class don't seem to be working properly? First try to duplicate this problem in the `rails console` or better yet, see [[Testing Authority rules]].
+What do you do when permissions you defined in the Authority class don't seem to be working properly? First try to duplicate this problem in the `php artisan tinker` or better yet, see [[Testing Authority rules]].
 
 ## Debugging Member Actions
 
