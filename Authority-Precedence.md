@@ -1,7 +1,6 @@
 The authority rules further down in a file will override a previous one. For example, let's say we want the user to be able to do everything to projects except destroy them. This is the correct way.
 
 ```php
-<?php
 $this->allow('manage', 'Project');
 $this->deny('destroy', 'Project');
 ```
