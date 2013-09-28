@@ -10,6 +10,7 @@ $this->$authority->addAlias('update', 'edit');
 Notice the `edit` action is aliased to `update`. This means if the user is able to update a record he also has permission to edit it. You can define your own aliases in the AuthorityController `config.php` file.
 
 ```php
+<?php
 // app/config/packages/efficiently/authority-controller/config.php
 
 return [
