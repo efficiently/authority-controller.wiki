@@ -8,7 +8,7 @@
 * [[Ensure Authorization]]
 * [[Changing Defaults]]
 * [[Translating your app]]
-
+* [[Differences between CanCan and AuthorityController]]
 
 ### More about Authority rules
 
