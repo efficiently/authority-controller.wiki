@@ -13,7 +13,6 @@ However that can be tedious to apply to each action. Instead you can use the `lo
 
 ```php
 <?php
-
 class ProductsController extends \BaseController
 {
     function __construct() 
@@ -27,7 +26,6 @@ This is the same as calling `loadResource()` and `authorizeResource()` because t
 
 ```php
 <?php
-
 class ProductsController extends \BaseController
 {
     function __construct() 
@@ -47,7 +45,6 @@ By default this will apply to **every action** in the controller even if it is n
 
 ```php
 <?php
-
 class ProductsController extends \BaseController
 {
     function __construct() 
@@ -102,7 +99,7 @@ class Product extends Eloquent {
 // app/controllers/ProductsController.php
 class ProductsController extends \BaseController
     
-    function __construct() 
+    public function __construct() 
     {
         $this->loadAndAuthorizeResource(['collectionScope' => 'scopePopular']);
     }
@@ -165,7 +162,7 @@ If the model is named differently than the controller than you may explicitly na
 <?php
 class ArticlesController extends \BaseController
 {
-    function __construct() 
+    public function __construct() 
     {
         $this->loadAndAuthorizeResource('post', ['parent' => false]);
     }
@@ -178,7 +175,7 @@ If the model class is namespaced differently than the controller you will need t
 <?php
 class ArticlesController extends \BaseController
 {
-    function __construct() 
+    public function __construct() 
     {
         $this->loadAndAuthorizeResource(['class' => "Store\\Product"]);
     }
@@ -194,7 +191,7 @@ If you want to fetch a resource by something other than `id` it can be done so u
 <?php
 class ArticlesController extends \BaseController
 {
-    function __construct() 
+    public function __construct() 
     {
         $this->loadResource(['findBy' => 'permalink']); // will use Article::where('permalink', $this->params['id'])->firstOrFail();
         $this->authorizeResource();
@@ -210,7 +207,7 @@ The resource will only be loaded into an instance variable if it hasn't been alr
 <?php
 class BooksController extends \BaseController
 {
-    function __construct() 
+    public function __construct() 
     {
         $this->beforeFilter('findPublishedBook', ['only' => 'show']);
         $this->loadAndAuthorizeResource();
