@@ -86,7 +86,8 @@ If you want custom find options such as `join` or `with` or pagination, you can 
 ```php
 <?php
 // app/models/Product.php
-class Product extends Eloquent {
+class Product extends Eloquent
+{
     public function scopePopular($query)
     {
         return $query->where('votes', '>', 100);
