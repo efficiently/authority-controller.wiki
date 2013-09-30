@@ -6,7 +6,6 @@
 * [[Authorizing Controller Actions]]
 * [[Exception Handling]]
 * [[Ensure Authorization]]
-* [[Changing Defaults]]
 * [[Translating your app]]
 * [[Differences between CanCan and AuthorityController]]
 
