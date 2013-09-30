@@ -5,7 +5,6 @@
 * [[Checking Authority rules]]
 * [[Authorizing Controller Actions]]
 * [[Exception Handling]]
-* [[Ensure Authorization]]
 * [[Translating your app]]
 * [[Differences between CanCan and AuthorityController]]
 
