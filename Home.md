@@ -20,14 +20,11 @@
 * [[Custom Actions]]
 * [[Role Based Authorization]]
 
-
 ### More about Controllers & Views
 
 * [[Controller Authorization Example]]
 * [[Nested Resources]]
 * [[Non RESTful Controllers]]
 * [[Admin Namespace]]
-* [[Link Helpers]]
-
 
 **Can't find what you're looking for? Add an issue to the [[issue tracker|https://github.com/efficiently/authority-controller/issues]].**
