@@ -13,11 +13,10 @@ class ProductsController extends \BaseController
 
 It will add a before filter that has this behavior for the actions if they exist. This means you do not need to put code below in your controller.
 
-```ruby
+```php
 <?php
 class ProjectsController extends \BaseController
 {
-
     /**
      * Project Repository
      *
@@ -54,7 +53,7 @@ class ProjectsController extends \BaseController
     {
         $this->authorize('index', 'Project');
 
-        $this->projects = $this->projectModel->get(); // is equivalent to $this->projectModel->all(); or Project::all();
+        $this->projects = $this->projectModel->get(); // is equivalent to Project::all()
 
         // return View::make('projects.index', compact_property($this, 'projects'));
     }
