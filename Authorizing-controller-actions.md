@@ -15,7 +15,7 @@ However that can be tedious to apply to each action. Instead you can use the `lo
 <?php
 class ProductsController extends \BaseController
 {
-    function __construct() 
+    public function __construct() 
     {
         $this->loadAndAuthorizeResource();
     }
@@ -28,7 +28,7 @@ This is the same as calling `loadResource()` and `authorizeResource()` because t
 <?php
 class ProductsController extends \BaseController
 {
-    function __construct() 
+    public function __construct() 
     {
         $this->loadResource();
         $this->authorizeResource();
@@ -38,7 +38,6 @@ class ProductsController extends \BaseController
 
 Also see [[Controller Authorization Example]], [[Ensure Authorization]] and [[Non RESTful Controllers]].
 
-
 ## Choosing Actions
 
 By default this will apply to **every action** in the controller even if it is not one of the 7 RESTful actions. The action name will be passed in when authorizing. For example, if we have a `discontinue` action on `ProductsController` it will have this behavior.
@@ -47,7 +46,7 @@ By default this will apply to **every action** in the controller even if it is n
 <?php
 class ProductsController extends \BaseController
 {
-    function __construct() 
+    public function __construct() 
     {
         $this->loadAndAuthorizeResource();
     }
@@ -88,7 +87,6 @@ If you want custom find options such as `join` or `with` or pagination, you can 
 <?php
 // app/models/Product.php
 class Product extends Eloquent {
-
     public function scopePopular($query)
     {
         return $query->where('votes', '>', 100);
@@ -98,7 +96,7 @@ class Product extends Eloquent {
 
 // app/controllers/ProductsController.php
 class ProductsController extends \BaseController
-    
+{
     public function __construct() 
     {
         $this->loadAndAuthorizeResource(['collectionScope' => 'scopePopular']);
