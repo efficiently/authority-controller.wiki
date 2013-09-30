@@ -38,11 +38,11 @@ class ProjectsController extends \BaseController
      */
     protected $projects;
 
-    public function __construct(Project $projectModel = null)
-    {
-        $this->projectModel = $projectModel ?: App::make('Project');
-        $this->loadAndAuthorizeResource();
-    }
+    // public function __construct(Project $projectModel = null)
+    // {
+        // $this->projectModel = $projectModel ?: App::make('Project');
+        // $this->loadAndAuthorizeResource();
+    // }
 
     /**
      * Display a listing of the resource.
@@ -52,7 +52,6 @@ class ProjectsController extends \BaseController
     public function index()
     {
         $this->authorize('index', 'Project');
-
         $this->projects = $this->projectModel->get(); // is equivalent to Project::all()
 
         // return View::make('projects.index', compact_property($this, 'projects'));
@@ -66,9 +65,7 @@ class ProjectsController extends \BaseController
     public function create()
     {
         $this->project = App::make('Project');// is equivalent to "new Project;"
-
         $this->project->fill($this->params['project']); // should be empty
-
         $this->authorize('create', $this->project);
 
         // return View::make('projects.create');
@@ -82,9 +79,7 @@ class ProjectsController extends \BaseController
     public function store()
     {
         $this->project = App::make('Project');
-
         $this->project->fill($this->params['project']); // $this->params['project'] is equivalent to Input::except('_method', '_token')
-
         $this->authorize('store', $this->project);
 
         // if ($this->project->save()) {
@@ -104,7 +99,6 @@ class ProjectsController extends \BaseController
     public function show()
     {
         $this->project = $this->projectModel->findOrFail($this->params['id']);
-
         $this->authorize('show', $this->project);
 
         // return View::make('projects.show', compact_property($this, 'project'));
@@ -118,13 +112,11 @@ class ProjectsController extends \BaseController
     public function edit()
     {
         $this->project = $this->projectModel->findOrFail($this->params['id']);
-
         $this->authorize('edit', $this->project);
 
         // if (is_null($this->project)) {
         //     return Redirect::route('projects.index');
         // }
-
         // return View::make('projects.edit', compact_property($this, 'project'));
     }
 
@@ -136,9 +128,7 @@ class ProjectsController extends \BaseController
     public function update()
     {
         $this->project = $this->projectModel->findOrFail($this->params['id']);
-
         $this->project->fill($this->params['project']); // $this->params['project'] is equivalent to Input::except('_method', '_token')
-
         $this->authorize('update', $this->project);
 
         // if ($this->project->save()) {
@@ -158,23 +148,22 @@ class ProjectsController extends \BaseController
     public function destroy()
     {
         $this->project = $this->projectModel->findOrFail($this->params['id']);
-
         $this->authorize('destroy', $this->project);
 
         // $this->project->delete();
-
         // return Redirect::route('projects.index');
     }
 
     public function someOtherAction()
     {
         if (array_key_exists('id', $this->params)) {
-            $this->project = $this->projectModel->find($this->params['id']);
+            $this->project = $this->projectModel->findOrFail($this->params['id']);
         } else {
             $this->projects = $this->projectModel->get(); // is equivalent to $this->projectModel->all()
         }
-    
         $this->authorize('someOtherAction', ($this->project ?: 'Project'));
+
+        // return View::make('projects.someOtherAction', compact_property($this, 'project'));
     }
 }
 ```
