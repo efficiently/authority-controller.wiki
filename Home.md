@@ -1,6 +1,6 @@
 ### Getting Started
 
-* [[README|http://github.com/ryanb/cancan/#readme]]
+* [[README|http://github.com/efficiently/authority-controller/#readme]]
 * [[Defining Authority rules]]
 * [[Checking Authority rules]]
 * [[Authorizing Controller Actions]]
