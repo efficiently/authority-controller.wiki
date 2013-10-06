@@ -28,7 +28,6 @@ This will fetch the project using `Project::find($this->params['project_id']);` 
 
 If the resource name (`project` in this case) does not match the controller then it will be considered a parent resource. You can manually specify parent/child resources using the `parent => false` option.
 
-
 ## Nested through method
 
 **TODO: test this section:**
@@ -48,7 +47,6 @@ class ProjectsController extends \BaseController
 
 Here everything will be loaded through the `$this->getCurrentUser()->project()` association.
 
-
 ## Shallow nesting
 
 The parent resource is required to be present and it will raise an exception if the parent is ever `null`. If you want it to be optional (such as with shallow routes), add the `'shallow' => true` option to the child.
@@ -64,7 +62,6 @@ class TasksController extends \BaseController
     }
 }
 ```
-
 
 ## Singleton resource
 
@@ -82,10 +79,7 @@ class TasksController extends \BaseController
 }
 ```
 
-**TODO: Test the code below:**
-
 It will then use the `$this->project->task()` and `$this->project->task()->associate($this->task)` methods for fetching and building respectively.
-
 
 ## Polymorphic associations
 
@@ -113,9 +107,7 @@ protected function authorizeParent()
 }
 ```
 
-
 ## Accessing parent in authority rule
-
 
 Sometimes the child permissions are closely tied to the parent resource. For example, if there is a `user_id` column on Project, one may want to only allow access to tasks if the user owns their project.
 
