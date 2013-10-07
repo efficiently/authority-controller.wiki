@@ -38,12 +38,12 @@ class ProjectsController extends \BaseController
 {
     function __construct() 
     {
-        $this->loadAndAuthorizeResource(['through' => 'getCurrentUser', 'singleton' => true]);
+        $this->loadAndAuthorizeResource(['through' => 'getCurrentUser']);
     }
 }
 ```
 
-Here everything will be loaded through the `$this->getCurrentUser()->project()` association.
+Here everything will be loaded through the `$this->getCurrentUser()->projects()` association.
 
 ## Shallow nesting
 
