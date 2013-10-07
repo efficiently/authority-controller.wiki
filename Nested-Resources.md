@@ -19,7 +19,7 @@ class TasksController extends \BaseController
     function __construct() 
     {
         $this->loadAndAuthorizeResource('project');
-        $this->loadAndAuthorizeResource('task', ['through' => 'project']);
+        $this->loadAndAuthorizeResource('task', ['through' => 'project', 'singleton' => true]);
     }
 }
 ```
