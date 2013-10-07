@@ -128,7 +128,7 @@ This means you will need to have a project tied to the tasks which you pass into
 It's also possible to check permission through an association like this.
 
 ```
-@if (Authority::can('read', ['Task' => $project]))
+@if (Authority::can('read', ['Task' => $projectToCheck]))
 ```
 
-This will use the above `project` conditional callback and ensure `$project` meets those conditions.
+This will use the above `$project` in conditional callback and ensure `$projectToCheck` meets those conditions.
