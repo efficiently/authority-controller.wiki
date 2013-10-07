@@ -30,8 +30,6 @@ If the resource name (`project` in this case) does not match the controller then
 
 ## Nested through method
 
-**TODO: test this section:**
-
 It's also possible to nest through a method, this is commonly the `$this->getCurrentUser()` method.
 
 ```php
@@ -40,7 +38,7 @@ class ProjectsController extends \BaseController
 {
     function __construct() 
     {
-        $this->loadAndAuthorizeResource(['through' => 'getCurrentUser']);
+        $this->loadAndAuthorizeResource(['through' => 'getCurrentUser', 'singleton' => true]);
     }
 }
 ```
