@@ -95,12 +95,9 @@ Here it will check both the `$this->project` and `$this->event` variables and fe
 <?php
 function __construct() 
 {
-    $this->beforeFilter('authorizeParent');
-}
-
-protected function authorizeParent()
-{
-    $this->authorize('read', ($this->event ? $this->event : $this->project));
+    $this->beforeFilter(function() {
+        $this->authorize('read', ($this->event ? $this->event : $this->project));
+    });
 }
 ```
 
