@@ -1,6 +1,6 @@
 ### Getting Started
 
-* [[Sample Laravel 4.1 application with AuthorityController]]
+* [[Laravel 4.1 sample application with AuthorityController]]
 * [[README|http://github.com/efficiently/authority-controller/#readme]]
 * [[Defining Authority rules]]
 * [[Checking Authority rules]]
