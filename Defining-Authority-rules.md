@@ -13,7 +13,7 @@ return array(
         if($user->hasRole('admin')) {
             $authority->allow('manage', 'all');
         } else {
-            $authority->allow('read', 'all');$authority->allow('
+            $authority->allow('read', 'all');
         }
     }
 );
