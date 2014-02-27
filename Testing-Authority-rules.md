@@ -6,6 +6,9 @@ The `can()` method can be called directly on any `Authority` (like you would in 
 // user should only destroy projects which he owns
 public function testUserCanOnlyDestroyProjectsWhichHeOwns()
 {
+    // Disables mass assignment exceptions from being thrown from model inserts and updates
+    Eloquent::unguard();
+
     $user = User::create([
                 'email'     => 'user@localhost',
                 'name'  => 'User',
@@ -21,6 +24,9 @@ public function testUserCanOnlyDestroyProjectsWhichHeOwns()
 
     $this->assertTrue($authority->can('destroy', new Project(['user_id' => $user->id])));
     $this->assertTrue($authority->cannot('destroy', new Project));
+
+    // Renables any ability to throw mass assignment exceptions
+    Eloquent::reguard();
 }
 ```
 
@@ -62,9 +68,6 @@ class ProjectsControllerTest extends TestCase
     {
         parent::setUp();
         Route::enableFilters();
-        // Disables mass assignment exceptions from being thrown from model inserts and updates
-        Eloquent::unguard();
-
         $this->app['authority'] = new Efficiently\AuthorityController\Authority(Auth::user());
         $this->authority = App::make('authority');
     }
@@ -73,9 +76,6 @@ class ProjectsControllerTest extends TestCase
     {
         parent::tearDown();
         m::close();
-
-        // Renables any ability to throw mass assignment exceptions
-        Eloquent::reguard();
     }
 
     // render index if have read authority on project
