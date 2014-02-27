@@ -1,0 +1,74 @@
+It can be difficult to thoroughly test user permissions at the functional/integration level because there are often many branching possibilities. Since CanCan handles all permission logic in a single `Authority` class this makes it easy to have a solid set of unit test for complete coverage.
+
+The `can?` method can be called directly on any `Authority` (like you would in the controller or view) so it is easy to test permission logic.
+
+```php
+// user should only destroy projects which he owns
+public function testUserCanOnlyDestroyProjectsWhichHeOwns()
+{
+    $user = User::create();
+    $authority = new Authority($user)
+    $this->assert($authority->can('destroy', new Project(['user' => $user])));
+    $this->assert($authority->cannot?('destroy', new Project));
+}
+```
+
+## Controller Testing
+
+If you want to test authorization functionality at the controller level one option is to log-in the user who has the appropriate permissions.
+
+```php
+$user = User::create(['admin' => true]); // I recommend a factory for this
+Auth::login($user); // log in user however you like, alternatively stub `getCurrentUser()` method
+$this->action('GET', "ProjectsController@index");
+$this->assertViewHas('projects'); // render the view with the 'projects' variable, since it should have access
+```
+
+Alternatively, if you want to test the controller behavior independently from what is inside the `Authority` class, it is easy to stub out the ability with any behavior you want.
+You need to install the [Mockery](https://github.com/padraic/mockery/blob/master/docs/01-INSTALLATION.md) package.
+Then you can use the code below (keep in mind that this code is for the `ProjectsController` class):
+
+```php
+<?php
+// app/tests/controllers/ProjectsControllerTest.php
+use Mockery as m;
+
+class ProjectsControllerTest extends TestCase
+{
+    public function setUp()
+    {
+        parent::setUp();
+        Route::enableFilters();
+        $this->authority = App::make('authority');
+        $this->controller = m::mock('ProjectsController')->makePartial();
+        $this->controller->shouldReceive('getCurrentAuthority')->andReturn($this->authority);
+    }
+
+    public function tearDown()
+    {
+        parent::tearDown();
+        m::close();
+    }
+
+    // render index if have read authority on project
+    public function testRenderIndexIfHaveReadAbilityOnProject()
+    {
+        $this->authority->allow('read', 'Project');
+        $response = $this->action('GET', "ProjectsController@index");
+        $view = $response->original;
+        $this->assertEquals($view->getName(), 'projects.index');
+        $this->assertViewHas('projects');
+    }
+
+    //...
+}
+```
+
+If you have very complex permissions it can lead to many branching possibilities. If these are all tested in the controller layer then it can lead to slow and bloated tests. Instead I recommend keeping controller authorization tests light and testing the authorization functionality more thoroughly in the Authority model through unit tests as shown at the top.
+
+## Additional Docs
+
+* [[Defining Authority rules]]
+* [[Checking Authority rules]]
+* [[Debugging Authority rules]]
+* [[Authority rules Precedence]]
