@@ -13,11 +13,12 @@ public function testUserCanOnlyDestroyProjectsWhichHeOwns()
             ]);
     $authority = App::make('authority');
     $authority->setCurrentUser($user);
+    // You can set the allow rule directly in the test or uses rules of the Authority config file
     $this->assertInternalType('array', $authority->allow('destroy', 'Project',  function($self, $project) {
         return $self->user()->id === $project->user_id;
     }));
+    $this->assertTrue($authority->can('destroy', new Project(['user_id' => 'user'])));
     $this->assertTrue($authority->cannot('destroy', new Project));
-    $this->assertTrue($authority->can('destroy', $project));
 }
 ```
 
@@ -53,6 +54,8 @@ class ProjectsControllerTest extends TestCase
     {
         parent::setUp();
         Route::enableFilters();
+        // Disables mass assignment exceptions from being thrown from model inserts and updates
+        Eloquent::unguard();
         $this->authority = App::make('authority');
         $this->controller = m::mock('ProjectsController')->makePartial();
         $this->controller->shouldReceive('getCurrentAuthority')->andReturn($this->authority);
@@ -62,6 +65,8 @@ class ProjectsControllerTest extends TestCase
     {
         parent::tearDown();
         m::close();
+        // Renables any ability to throw mass assignment exceptions
+        Eloquent::reguard();
     }
 
     // render index if have read authority on project
