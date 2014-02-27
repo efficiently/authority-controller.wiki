@@ -11,9 +11,13 @@ public function testUserCanOnlyDestroyProjectsWhichHeOwns()
                 'name'  => 'User',
                 'password'  => Hash::make('password'),
             ]);
-    $authority = App::make('authority', [$user]);
-    $this->assertInternalType('array', $authority->allow('destroy', new Project(['user_id' => $user->id])));
+    $authority = App::make('authority');
+    $authority->setCurrentUser($user);
+    $this->assertInternalType('array', $authority->allow('destroy', 'Project',  function($self, $project) {
+        return $self->user()->id === $project->user_id;
+    }));
     $this->assertTrue($authority->cannot('destroy', new Project));
+    $this->assertTrue($authority->can('destroy', $project));
 }
 ```
 
