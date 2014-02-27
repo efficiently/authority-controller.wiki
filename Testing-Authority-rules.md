@@ -6,11 +6,11 @@ The `can()` method can be called directly on any `Authority` (like you would in 
 // user should only destroy projects which he owns
 public function testUserCanOnlyDestroyProjectsWhichHeOwns()
 {
-    $user =  User::create([
-            'email'     => 'user@localhost',
-            'name'  => 'User',
-            'password'  => Hash::make('password'),
-        ]);
+    $user = User::create([
+                'email'     => 'user@localhost',
+                'name'  => 'User',
+                'password'  => Hash::make('password'),
+            ]);
     $authority = App::make('authority', [$user]);
     $this->assert($authority->allow('destroy', new Project(['user_id' => $user->id])));
     $this->assert($authority->cannot('destroy', new Project));
@@ -27,6 +27,7 @@ $user = User::create([
             'name'  => 'Administrator',
             'password'  => Hash::make('password'),
         ]); // I recommend a factory for this
+$user->roles()->attach(Role::where('name', 'admin')->firstOrFail()->id);
 Auth::login($user); // log in user however you like, alternatively stub `getCurrentUser()` method
 $this->action('GET', "ProjectsController@index");
 $this->assertViewHas('projects'); // render the view with the 'projects' variable, since it should have access
