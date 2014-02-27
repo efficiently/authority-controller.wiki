@@ -12,8 +12,8 @@ public function testUserCanOnlyDestroyProjectsWhichHeOwns()
             'password'  => Hash::make('password'),
         ]);
     $authority = new Authority($user)
-    $this->assert($authority->can('destroy', new Project(['user' => $user])));
-    $this->assert($authority->cannot?('destroy', new Project));
+    $this->assert($authority->allow('destroy', new Project(['user' => $user])));
+    $this->assert($authority->cannot('destroy', new Project));
 }
 ```
 
