@@ -81,4 +81,4 @@ If you have very complex permissions it can lead to many branching possibilities
 * [[Defining Authority rules]]
 * [[Checking Authority rules]]
 * [[Debugging Authority rules]]
-* [[Authority rules Precedence]]
+* [[Authority Precedence]]
