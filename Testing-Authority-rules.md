@@ -27,7 +27,8 @@ $user = User::create([
             'name'  => 'Administrator',
             'password'  => Hash::make('password'),
         ]); // I recommend a factory for this
-$user->roles()->attach(Role::where('name', 'admin')->firstOrFail()->id);
+$roleAdmin = Role::where('name', 'admin')->firstOrFail(); // Or Role::create(['name' => 'admin']);
+$user->roles()->attach($roleAdmin->id);
 Auth::login($user); // log in user however you like, alternatively stub `getCurrentUser()` method
 $this->action('GET', "ProjectsController@index");
 $this->assertViewHas('projects'); // render the view with the 'projects' variable, since it should have access
