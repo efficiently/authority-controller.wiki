@@ -6,7 +6,11 @@ The `can()` method can be called directly on any `Authority` (like you would in 
 // user should only destroy projects which he owns
 public function testUserCanOnlyDestroyProjectsWhichHeOwns()
 {
-    $user = User::create();
+    $user =  User::create([
+            'email'     => 'user@localhost',
+            'name'  => 'User',
+            'password'  => Hash::make('password'),
+        ]);
     $authority = new Authority($user)
     $this->assert($authority->can('destroy', new Project(['user' => $user])));
     $this->assert($authority->cannot?('destroy', new Project));
@@ -18,7 +22,11 @@ public function testUserCanOnlyDestroyProjectsWhichHeOwns()
 If you want to test authorization functionality at the controller level one option is to log-in the user who has the appropriate permissions.
 
 ```php
-$user = User::create(['admin' => true]); // I recommend a factory for this
+$user = User::create([
+            'email'     => 'admin@localhost',
+            'name'  => 'Administrator',
+            'password'  => Hash::make('password'),
+        ]); // I recommend a factory for this
 Auth::login($user); // log in user however you like, alternatively stub `getCurrentUser()` method
 $this->action('GET', "ProjectsController@index");
 $this->assertViewHas('projects'); // render the view with the 'projects' variable, since it should have access
