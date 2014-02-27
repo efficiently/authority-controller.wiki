@@ -47,7 +47,7 @@ $this->assertViewHas('projects'); // render the view with the 'projects' variabl
 Eloquent::reguard();
 ```
 
-Alternatively, if you want to test the controller behavior independently from what is inside the `Authority` class, it is easy to stub out the ability with any behavior you want.
+Alternatively, if you want to test the controller behavior independently from what is inside the `Authority` config file, it is easy to stub out the authority with any behavior you want.
 You need to install the [Mockery](https://github.com/padraic/mockery/blob/master/docs/01-INSTALLATION.md) package.
 Then you can use the code below (keep in mind that this code is for the `ProjectsController` class):
 
@@ -80,7 +80,7 @@ class ProjectsControllerTest extends TestCase
     }
 
     // render index if have read authority on project
-    public function testRenderIndexIfHaveReadAbilityOnProject()
+    public function testRenderIndexIfHaveReadAuthorityOnProject()
     {
         $this->authority->allow('read', 'Project');
         $response = $this->action('GET', "ProjectsController@index");
