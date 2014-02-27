@@ -64,7 +64,8 @@ class ProjectsControllerTest extends TestCase
         Route::enableFilters();
         // Disables mass assignment exceptions from being thrown from model inserts and updates
         Eloquent::unguard();
-        $this->authority = App::make('authority');
+
+        $this->authority = $this->app['authority'] = new Efficiently\AuthorityController\Authority(Auth::user());
         $this->controller = m::mock('ProjectsController')->makePartial();
         $this->controller->shouldReceive('getCurrentAuthority')->andReturn($this->authority);
     }
@@ -73,6 +74,7 @@ class ProjectsControllerTest extends TestCase
     {
         parent::tearDown();
         m::close();
+
         // Renables any ability to throw mass assignment exceptions
         Eloquent::reguard();
     }
