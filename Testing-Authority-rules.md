@@ -1,4 +1,4 @@
-It can be difficult to thoroughly test user permissions at the functional/integration level because there are often many branching possibilities. Since AuthorityController handles all permission logic in a single `Authority` config file this makes it easy to have a solid set of unit test for complete coverage.
+It can be difficult to thoroughly test user permissions at the functional/integration level because there are often many branching possibilities. Since AuthorityController handles all permission logic in a single `AuthorityController` config file this makes it easy to have a solid set of unit test for complete coverage.
 
 The `can()` method can be called directly on any `Authority` (like you would in the controller or view) so it is easy to test permission logic.
 
@@ -47,7 +47,7 @@ $this->assertViewHas('projects'); // render the view with the 'projects' variabl
 Eloquent::reguard();
 ```
 
-Alternatively, if you want to test the controller behavior independently from what is inside the `Authority` config file, it is easy to stub out the authority with any behavior you want.
+Alternatively, if you want to test the controller behavior independently from what is inside the `AuthorityController` config file, it is easy to stub out the authority with any behavior you want.
 You need to install the [Mockery](https://github.com/padraic/mockery/blob/master/docs/01-INSTALLATION.md) package.
 Then you can use the code below (keep in mind that this code is for the `ProjectsController` class):
 
