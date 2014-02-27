@@ -29,6 +29,9 @@ public function testUserCanOnlyDestroyProjectsWhichHeOwns()
 If you want to test authorization functionality at the controller level one option is to log-in the user who has the appropriate permissions.
 
 ```php
+// Disables mass assignment exceptions from being thrown from model inserts and updates
+Eloquent::unguard();
+
 $user = User::create([
             'email'     => 'admin@localhost',
             'name'  => 'Administrator',
@@ -39,6 +42,9 @@ $user->roles()->attach($roleAdmin->id);
 Auth::login($user); // log in user however you like, alternatively stub `getCurrentUser()` method
 $this->action('GET', "ProjectsController@index");
 $this->assertViewHas('projects'); // render the view with the 'projects' variable, since it should have access
+
+// Renables any ability to throw mass assignment exceptions
+Eloquent::reguard();
 ```
 
 Alternatively, if you want to test the controller behavior independently from what is inside the `Authority` class, it is easy to stub out the ability with any behavior you want.
