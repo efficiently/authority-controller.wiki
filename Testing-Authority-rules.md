@@ -67,8 +67,6 @@ class ProjectsControllerTest extends TestCase
 
         $this->app['authority'] = new Efficiently\AuthorityController\Authority(Auth::user());
         $this->authority = App::make('authority');
-        $this->controller = m::mock('ProjectsController')->makePartial();
-        $this->controller->shouldReceive('getCurrentAuthority')->andReturn($this->authority);
     }
 
     public function tearDown()
