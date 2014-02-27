@@ -65,7 +65,8 @@ class ProjectsControllerTest extends TestCase
         // Disables mass assignment exceptions from being thrown from model inserts and updates
         Eloquent::unguard();
 
-        $this->authority = $this->app['authority'] = new Efficiently\AuthorityController\Authority(Auth::user());
+        $this->app['authority'] = new Efficiently\AuthorityController\Authority(Auth::user());
+        $this->authority = App::make('authority');
         $this->controller = m::mock('ProjectsController')->makePartial();
         $this->controller->shouldReceive('getCurrentAuthority')->andReturn($this->authority);
     }
