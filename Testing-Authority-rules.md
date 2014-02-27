@@ -1,6 +1,6 @@
 It can be difficult to thoroughly test user permissions at the functional/integration level because there are often many branching possibilities. Since CanCan handles all permission logic in a single `Authority` class this makes it easy to have a solid set of unit test for complete coverage.
 
-The `can?` method can be called directly on any `Authority` (like you would in the controller or view) so it is easy to test permission logic.
+The `can()` method can be called directly on any `Authority` (like you would in the controller or view) so it is easy to test permission logic.
 
 ```php
 // user should only destroy projects which he owns
