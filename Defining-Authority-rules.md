@@ -10,7 +10,7 @@ return array(
         $user = Auth::guest() ? new User : $authority->getCurrentUser();
 
         //an example using the `hasRole` function, see below examples for more details
-        if($user->hasRole('admin')) {
+        if ($user->hasRole('admin')) {
             $authority->allow('manage', 'all');
         } else {
             $authority->allow('read', 'all');
@@ -113,7 +113,7 @@ $authority->allow('update', 'Project', function($self, $project) {
 });
 
 // do this
-if($user->hasRole('admin')){
+if ($user->hasRole('admin')){
     return $authority->allow('update', 'Project');
 }
 ```
