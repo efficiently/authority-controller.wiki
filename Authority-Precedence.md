@@ -17,7 +17,7 @@ $this->allow('manage', 'Project', function($self, $project) {
 });
 
 $this->allow('update', 'Project', function($self, $project) {
-    return !$project->isLocked();
+    return ! $project->isLocked();
 });
 ```
 
