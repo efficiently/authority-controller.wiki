@@ -124,7 +124,10 @@ See [[Checking Authority rules]] for more information.
 
 ## Combining Authority rules
 
-**WARNING: This behavior DOESN'T work as expected, a temporary workaround is to merge the rules in only one**
+**WARNING: This behavior DOESN'T work as expected, a temporary workaround is to merge the rules in only one.**
+
+Because of the [Authority](https://github.com/machuga/authority#default-behavior) default behavior:
+> **Rules are evaluated in order of declaration** - last rule takes precedence
 
 It is possible to define multiple authority rules for the same resource. Here the user will be able to read projects which are released OR available for preview.
 
