@@ -125,6 +125,7 @@ See [[Checking Authority rules]] for more information.
 ## Combining Authority rules
 
 **WARNING: Not sure this behavior works as expected, the workaround is to merge the rules in only one**
+
 It is possible to define multiple authority rules for the same resource. Here the user will be able to read projects which are released OR available for preview.
 
 ```php
