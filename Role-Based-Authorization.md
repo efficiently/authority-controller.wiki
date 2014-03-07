@@ -1,0 +1,1 @@
+Instructions are already present in the [README](https://github.com/efficiently/authority-controller/blob/master/README.md#create-roles-and-permissions-tables) of the source code.
