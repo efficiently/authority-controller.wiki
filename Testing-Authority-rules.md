@@ -18,9 +18,11 @@ public function testUserCanOnlyDestroyProjectsWhichHeOwns()
     $authority->setCurrentUser($user);
 
     // You can set the 'allow' rule directly in the test or fallback to the rules defined in the Authority config file
-    $this->assertInternalType('array', $authority->allow('destroy', 'Project',  function($self, $project) {
+    $rulesCount = $authority->getRules()->count();
+    $authority->allow('destroy', 'Project',  function($self, $project) {
         return $self->user()->id === $project->user_id;
-    }));
+    });
+    $this->assertGreaterThan($rulesCount, $authority->getRules()->count());
 
     $this->assertTrue($authority->can('destroy', new Project(['user_id' => $user->id])));
     $this->assertTrue($authority->cannot('destroy', new Project));
