@@ -47,6 +47,7 @@ $user = User::create([
         ]); // I recommend a factory for this
 $roleAdmin = Role::where('name', 'admin')->firstOrFail(); // Or Role::create(['name' => 'admin']);
 $user->roles()->attach($roleAdmin->id);
+$user->load('roles'); // Reload the model to update the roles association
 Auth::login($user); // log in user however you like, alternatively stub Auth::guest() and $yourControllerInstance->getCurrentUser() method
 $this->action('GET', "ProjectsController@index");
 $this->assertViewHas('projects'); // render the view with the 'projects' variable, since it should have access
@@ -56,13 +57,11 @@ Eloquent::reguard();
 ```
 
 Alternatively, if you want to test the controller behavior independently from what is inside the `AuthorityController` config file, it is easy to stub out the authority with any behavior you want.
-You need to install the [Mockery](https://github.com/padraic/mockery/blob/master/docs/01-INSTALLATION.md) package.
 Then you can use the code below (keep in mind that this code is for the `ProjectsController` class):
 
 ```php
 <?php
 // app/tests/controllers/ProjectsControllerTest.php
-use Mockery as m;
 
 class ProjectsControllerTest extends TestCase
 {
@@ -70,14 +69,21 @@ class ProjectsControllerTest extends TestCase
     {
         parent::setUp();
         Route::enableFilters();
-        $this->app['authority'] = new Efficiently\AuthorityController\Authority(Auth::user());
+
+        $user = Auth::user(); // Feel free to log a user here, like this: Auth::login($myUserInstance);
+        $this->app['authority'] = new Efficiently\AuthorityController\Authority($user);
         $this->authority = App::make('authority');
+
+        // Uncomment to load the rules of the default config file:
+        // $fn = $fn ?: $this->app['config']->get('authority-controller::initialize');
+        // if ($fn) {
+        //     $fn($this->authority);
+        // }
     }
 
     public function tearDown()
     {
         parent::tearDown();
-        m::close();
     }
 
     // render index if have read authority on project
