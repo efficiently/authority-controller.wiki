@@ -5,7 +5,7 @@ For example, in [[Role Based Authorization]] I showed you how to define separate
 ```php
 <?php
 // in app/config/packages/efficiently/authority-controller/config.php
-if($user->hasRole('admin')) {
+if ($user->hasRole('admin')) {
     $this->allow('assignRoles', 'User');
 }
 ```
@@ -24,7 +24,7 @@ We can then check if the user has permission to assign roles when displaying the
 // UsersController.php
 public function update()
 {
-    if(array_key_exists('user', $this->params) && array_key_exists('assign_roles', $this->params['user'])) {
+    if (array_key_exists('user', $this->params) && array_key_exists('assign_roles', $this->params['user'])) {
         $this->authorize('assignRoles', $this->user);
     }
     // ...
