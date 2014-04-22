@@ -75,7 +75,7 @@ class ProjectsControllerTest extends TestCase
         $this->authority = App::make('authority');
 
         // Uncomment to load the rules of the default config file:
-        // $fn = $fn ?: $this->app['config']->get('authority-controller::initialize');
+        // $fn = $this->app['config']->get('authority-controller::initialize');
         // if ($fn) {
         //     $fn($this->authority);
         // }
