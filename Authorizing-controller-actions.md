@@ -198,6 +198,21 @@ class ArticlesController extends \BaseController
 }
 ```
 
+### Custom primary key
+
+If you want to fetch a resource who has a custom primary key, other than `id`, it can be done so using the `idParam` option.
+
+```php
+<?php
+class ArticlesController extends \BaseController
+{
+    public function __construct() 
+    {
+        $this->loadAndAuthorizeResource(['idParam' => 'url']); // will use Article::findOrFail($this->params['url'])
+    }
+}
+```
+
 ### Override loading
 
 The resource will only be loaded into an instance variable if it hasn't been already. This allows you to easily override how the loading happens in a separate `beforeFilter`.
