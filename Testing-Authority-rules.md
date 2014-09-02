@@ -211,7 +211,7 @@ Enjoy :)
 
 _See: http://laravel.io/forum/03-23-2014-codeception-laravel-and-exceptions_
 
-So if you test some unauthorized actions, you need this try catch:
+So if you test some unauthorized actions, you need this `try` `catch` tweak:
 ```php
 <?php
 $I = new FunctionalTester($scenario);
