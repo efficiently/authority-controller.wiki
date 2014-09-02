@@ -105,7 +105,7 @@ If you have very complex permissions it can lead to many branching possibilities
 ## Functional tests with Codeception
 Codeception functional tests have some pitfalls with Laravel application life-cycle.
 
-Source: http://codeception.com/docs/05-FunctionalTests#Shared-Memory
+_Source: http://codeception.com/docs/05-FunctionalTests#Shared-Memory_
 
 Authority-Controller uses Laravel events to inject authorizations into the Controllers.
 And with the functional tests of Codeception, who uses shared memory, the events of previous requests are still attached to controllers...
@@ -113,7 +113,7 @@ And with the functional tests of Codeception, who uses shared memory, the events
 #### So here a guide to use functional tests with Authority-Controller
 
 First of all, edit the `codeception.yml` file to enable route filters of Laravel:
-```yaml
+```yml
 actor: Tester
 paths:
     tests: app/tests
@@ -203,6 +203,8 @@ Finally run this command in a terminal:
  ```bash
 codecept build
 ```
+
+Enjoy :)
 
 ### Codeception and Laravel Exceptions
 `App::error()` doesn't work with Codeception.
