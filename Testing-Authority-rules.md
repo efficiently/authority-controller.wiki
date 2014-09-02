@@ -222,9 +222,10 @@ try {
 } catch (Efficiently\AuthorityController\Exceptions\AccessDenied $e) {
     $message = $e->getMessage();
     return Redirect::to('/')->withError($message);
+} finally {
+    $I->seeCurrentUrlEquals('/');
+    $I->see('You are not authorized to access this page.');
 }
-$I->seeCurrentUrlEquals('/');
-$I->see('You are not authorized to access this page.');
 ```
 
 ## Additional Docs
