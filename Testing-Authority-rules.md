@@ -132,7 +132,7 @@ modules:
             password: ''
             dump: app/tests/_data/dump.sql
         Laravel4:
-          filters: true
+            filters: true
 ```
 
 Then, create a `app/tests/_support/AuthorityControllerHelper.php` file with the following code:
