@@ -207,7 +207,7 @@ codecept build
 Enjoy :)
 
 ### Codeception and Laravel Exceptions
-`App::error()` doesn't work with Codeception.
+[`App::error()`](http://laravel.com/docs/errors#handling-errors) and all other handling errors system of Laravel don't work with Codeception.
 
 _See: http://laravel.io/forum/03-23-2014-codeception-laravel-and-exceptions_
 
