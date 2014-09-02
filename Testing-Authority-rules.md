@@ -211,7 +211,7 @@ Enjoy :)
 
 _See: http://laravel.io/forum/03-23-2014-codeception-laravel-and-exceptions_
 
-So if you test some unauthorized actions, you need this `try`, `catch` and `finally` tweak:
+So if you test some unauthorized actions, you need this `try` and `catch` tweak:
 ```php
 <?php
 $I = new FunctionalTester($scenario);
@@ -221,14 +221,12 @@ try {
     $I->amOnPage("/documents/".$document->id);
 } catch (Efficiently\AuthorityController\Exceptions\AccessDenied $e) {
     $message = $e->getMessage();
-    return Redirect::to('/')->withError($message);
-} finally {
-    $I->seeCurrentUrlEquals('/');
-    $I->see('You are not authorized to access this page.');
+    Session::flash('error', $message);
+    $I->amOnPage('/');
 }
+$I->seeSessionHasValues(['error' => 'You are not authorized to access this page.']);
+$I->seeCurrentUrlEquals('/');
 ```
-
-NOTE: `finally` is only supported by PHP 5.5+.
 
 ## Additional Docs
 
