@@ -224,8 +224,8 @@ try {
     Session::flash('error', $message);
     $I->amOnPage('/');
 }
-$I->seeSessionHasValues(['error' => 'You are not authorized to access this page.']);
 $I->seeCurrentUrlEquals('/');
+$I->seeSessionHasValues(['error' => 'You are not authorized to access this page.']);
 ```
 
 ## Additional Docs
