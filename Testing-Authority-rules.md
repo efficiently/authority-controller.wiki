@@ -103,7 +103,7 @@ class ProjectsControllerTest extends TestCase
 If you have very complex permissions it can lead to many branching possibilities. If these are all tested in the controller layer then it can lead to slow and bloated tests. Instead I recommend keeping controller authorization tests light and testing the authorization functionality more thoroughly in the Authority config file through unit tests as shown at the top.
 
 ## Functional tests with Codeception
-Codeception functional tests have some pitfalls with Laravel application lifecycle.
+[Codeception](http://codeception.com/docs/modules/Laravel4) functional tests have some pitfalls with Laravel application lifecycle.
 
 _Source: http://codeception.com/docs/05-FunctionalTests#Shared-Memory_
 
