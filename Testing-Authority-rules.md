@@ -102,6 +102,107 @@ class ProjectsControllerTest extends TestCase
 
 If you have very complex permissions it can lead to many branching possibilities. If these are all tested in the controller layer then it can lead to slow and bloated tests. Instead I recommend keeping controller authorization tests light and testing the authorization functionality more thoroughly in the Authority config file through unit tests as shown at the top.
 
+## Functional tests with Codeception
+Codeception functional tests have some pitfalls with application life-cycle.
+Source: http://codeception.com/docs/05-FunctionalTests#Shared-Memory
+
+Authority-Controller uses Laravel events to inject authorizations into the Controllers.
+And with the functional tests of Codeception, who uses shared memory, the events of previous requests are still attached to controllers...
+
+*** So here a guide to use functional tests with Authority-Controller:
+
+First of all, edit the `codeception.yml` file to enable route filters of Laravel:
+```yaml
+actor: Tester
+paths:
+    tests: app/tests
+    log: app/tests/_output
+    data: app/tests/_data
+    helpers: app/tests/_support
+settings:
+    bootstrap: _bootstrap.php
+    colors: true
+    memory_limit: 1024M
+modules:
+    config:
+        Db:
+            dsn: ''
+            user: ''
+            password: ''
+            dump: app/tests/_data/dump.sql
+        Laravel4:
+          filters: true
+```
+
+Create a `app/tests/_support/AuthorityControllerHelper.php` file with the following code:
+
+```php
+<?php namespace Codeception\Module;
+
+class AuthorityControllerHelper extends \Codeception\Module
+{
+    public function amOnPage($page)
+    {
+        \BaseController::flushAuthorityEvents('*');
+        return $this->getModule('Laravel4')->amOnPage($page);
+    }
+
+    public function amOnAction($action, $params = null)
+    {
+        \BaseController::flushAuthorityEvents('*');
+        return $this->getModule('Laravel4')->amOnAction($action, $params);
+    }
+
+    public function amOnRoute($route, $params = null)
+    {
+        \BaseController::flushAuthorityEvents('*');
+        return $this->getModule('Laravel4')->amOnRoute($route, $params);
+    }
+
+    public function sendAjaxGetRequest($uri, $params = null)
+    {
+        \BaseController::flushAuthorityEvents('*');
+        return $this->getModule('Laravel4')->sendAjaxGetRequest($uri, $params);
+    }
+
+    public function click($link, $context = null)
+    {
+        \BaseController::flushAuthorityEvents('*');
+        return $this->getModule('Laravel4')->click($link, $context);
+    }
+
+    public function sendAjaxPostRequest($uri, $params = null)
+    {
+        \BaseController::flushAuthorityEvents('*');
+        return $this->getModule('Laravel4')->sendAjaxPostRequest($uri, $params);
+    }
+
+    public function sendAjaxRequest($method, $uri, $params = null)
+    {
+        \BaseController::flushAuthorityEvents('*');
+        return $this->getModule('Laravel4')->sendAjaxRequest($method, $uri, $params);
+    }
+
+    public function submitForm($selector, $params)
+    {
+        \BaseController::flushAuthorityEvents('*');
+        return $this->getModule('Laravel4')->submitForm($selector, $params);
+    }
+}
+```
+
+Then require this helper module in your `app/tests/functional.suite.yml`:
+```yml
+class_name: FunctionalTester
+modules:
+    enabled: [Laravel4, Filesystem, FunctionalHelper, AuthorityControllerHelper]
+```
+
+Finally run this command in a terminal:
+ ```bash
+codecept build
+```
+
 ## Additional Docs
 
 * [[Defining Authority rules]]
