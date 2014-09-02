@@ -209,7 +209,9 @@ Enjoy :)
 ### Codeception and Laravel Exceptions
 [`App::error()`](http://laravel.com/docs/errors#handling-errors) and all other handling errors system of Laravel don't work with Codeception.
 
-_See: http://laravel.io/forum/03-23-2014-codeception-laravel-and-exceptions_
+See: 
+* http://laravel.io/forum/03-23-2014-codeception-laravel-and-exceptions
+* https://github.com/Codeception/Codeception/issues/1227
 
 So if you test some unauthorized actions, you need this `try` and `catch` tweak:
 ```php
