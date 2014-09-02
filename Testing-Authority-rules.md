@@ -103,13 +103,14 @@ class ProjectsControllerTest extends TestCase
 If you have very complex permissions it can lead to many branching possibilities. If these are all tested in the controller layer then it can lead to slow and bloated tests. Instead I recommend keeping controller authorization tests light and testing the authorization functionality more thoroughly in the Authority config file through unit tests as shown at the top.
 
 ## Functional tests with Codeception
-Codeception functional tests have some pitfalls with application life-cycle.
+Codeception functional tests have some pitfalls with Laravel application life-cycle.
+
 Source: http://codeception.com/docs/05-FunctionalTests#Shared-Memory
 
 Authority-Controller uses Laravel events to inject authorizations into the Controllers.
 And with the functional tests of Codeception, who uses shared memory, the events of previous requests are still attached to controllers...
 
-*** So here a guide to use functional tests with Authority-Controller:
+#### So here a guide to use functional tests with Authority-Controller
 
 First of all, edit the `codeception.yml` file to enable route filters of Laravel:
 ```yaml
@@ -134,7 +135,7 @@ modules:
           filters: true
 ```
 
-Create a `app/tests/_support/AuthorityControllerHelper.php` file with the following code:
+Then, create a `app/tests/_support/AuthorityControllerHelper.php` file with the following code:
 
 ```php
 <?php namespace Codeception\Module;
@@ -191,7 +192,7 @@ class AuthorityControllerHelper extends \Codeception\Module
 }
 ```
 
-Then require this helper module in your `app/tests/functional.suite.yml`:
+Require this helper module in your `app/tests/functional.suite.yml` file:
 ```yml
 class_name: FunctionalTester
 modules:
@@ -201,6 +202,25 @@ modules:
 Finally run this command in a terminal:
  ```bash
 codecept build
+```
+
+### Codeception and Laravel Exceptions
+`App::error()` doesn't work with Codeception.
+
+_See: http://laravel.io/forum/03-23-2014-codeception-laravel-and-exceptions_
+
+So if you test some unauthorized actions, you need this try catch:
+```php
+<?php
+$document = Document::first();
+try {
+    $I->amOnPage("/documents/".$document->id);
+} catch (Efficiently\AuthorityController\Exceptions\AccessDenied $e) {
+    $message = $e->getMessage();
+    return Redirect::route("home")->withError($message);
+}
+$I->seeCurrentUrlEquals('/');
+$I->see('You are not authorized to access this page.');
 ```
 
 ## Additional Docs
