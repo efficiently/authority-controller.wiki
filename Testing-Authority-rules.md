@@ -211,7 +211,7 @@ Enjoy :)
 
 _See: http://laravel.io/forum/03-23-2014-codeception-laravel-and-exceptions_
 
-So if you test some unauthorized actions, you need this `try` `catch` tweak:
+So if you test some unauthorized actions, you need this `try`, `catch` and `finally` tweak:
 ```php
 <?php
 $I = new FunctionalTester($scenario);
@@ -227,6 +227,8 @@ try {
     $I->see('You are not authorized to access this page.');
 }
 ```
+
+NOTE: `finally` is only supported by PHP 5.5+.
 
 ## Additional Docs
 
