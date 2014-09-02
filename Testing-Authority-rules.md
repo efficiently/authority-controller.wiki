@@ -221,7 +221,7 @@ try {
     $I->amOnPage("/documents/".$document->id);
 } catch (Efficiently\AuthorityController\Exceptions\AccessDenied $e) {
     $message = $e->getMessage();
-    return Redirect::route("home")->withError($message);
+    return Redirect::to('/')->withError($message);
 }
 $I->seeCurrentUrlEquals('/');
 $I->see('You are not authorized to access this page.');
