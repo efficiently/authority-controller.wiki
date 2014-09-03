@@ -206,13 +206,13 @@ codecept build
 
 Enjoy :)
 
-### Codeception < **2.0.5** and Laravel Exceptions
+### Codeception <= 2.0.4 and Laravel Exceptions
 
-**NOTE:** Update Codeception and I'll be OK!
+**FIXED:** Update Codeception and I'll be OK:
 
 `composer update codeception/codeception`
 
-[`App::error()`](http://laravel.com/docs/errors#handling-errors) and all other handling errors system of Laravel don't work with Codeception version lesser than **2.0.5**.
+Codeception version **2.0.4** and below was buggy with [`App::error()`](http://laravel.com/docs/errors#handling-errors) and all other handling errors system of Laravel.
 
 See: 
 * http://laravel.io/forum/03-23-2014-codeception-laravel-and-exceptions
