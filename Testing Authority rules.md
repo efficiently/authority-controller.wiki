@@ -208,7 +208,7 @@ Enjoy :)
 
 ### Codeception and Laravel Exceptions
 
-Codeception version **2.0.5** and below was buggy with [`App::error()`](http://laravel.com/docs/errors#handling-errors) and all other handling errors system of Laravel.
+Codeception version **2.0.5** and below is buggy with [`App::error()`](http://laravel.com/docs/errors#handling-errors) and all other handling errors system of Laravel.
 
 See: 
 * http://laravel.io/forum/03-23-2014-codeception-laravel-and-exceptions
