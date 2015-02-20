@@ -176,7 +176,7 @@ class ArticlesController extends \BaseController
 {
     public function __construct() 
     {
-        $this->loadAndAuthorizeResource(['class' => "Store\\Product"]);
+        $this->loadAndAuthorizeResource(['class' => "Store\Product"]);
     }
 }
 ```
