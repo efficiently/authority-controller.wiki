@@ -68,7 +68,7 @@ class ProjectsControllerTest extends TestCase
     public function setUp()
     {
         parent::setUp();
-        Route::enableFilters();
+        Route::enableFilters(); // For Laravel 5.0 you MUST remove this line
 
         $user = Auth::user(); // Feel free to log a user here, like this: Auth::login($myUserInstance);
         $this->app['authority'] = new Efficiently\AuthorityController\Authority($user);
@@ -206,9 +206,9 @@ codecept build
 
 Enjoy :)
 
-### Codeception and Laravel Exceptions
+### Codeception and Laravel 4.* Exceptions
 
-Codeception version **2.0.5** and below is buggy with [`App::error()`](http://laravel.com/docs/errors#handling-errors) and all other handling errors system of Laravel.
+Codeception version **2.0.5** and below is buggy with [`App::error()`](http://laravel.com/docs/4.2/errors#handling-errors) and all other handling errors system of Laravel 4.*.
 
 See: 
 * http://laravel.io/forum/03-23-2014-codeception-laravel-and-exceptions
@@ -216,7 +216,6 @@ See:
 
 So if you test some unauthorized actions, you need this `try` and `catch` tweak:
 ```php
-<?php
 $I = new FunctionalTester($scenario);
 //...
 $document = Document::first();
