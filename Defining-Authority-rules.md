@@ -2,7 +2,8 @@ The configuration file is where all user permissions are defined. An example con
 
 ```php
 <?php
-//app/config/packages/efficiently/authority-controller/config.php
+// config/authority-controller.php # For Laravel 5.0
+// app/config/packages/efficiently/authority-controller/config.php # For Laravel 4.*
 
 return array(
 
@@ -63,19 +64,19 @@ If you want only CRUD actions on object, you should create custom action that ca
 
 ```php
 <?php
-return array(
+return [
 
     'initialize' => function($authority) {
         $user = Auth::guest() ? new User : $authority->getCurrentUser();
 
         //action aliases
-        $authority->addAlias('crud', array('create', 'read', 'update', 'delete'));
+        $authority->addAlias('crud', ['create', 'read', 'update', 'delete']);
 
         $authority->allow('crud', 'User');
         $authority->allow('invite', 'User');
     }
 
-);
+];
 ```
 
 
