@@ -3,8 +3,7 @@ What do you do when permissions you defined in the Authority class don't seem to
 ## Debugging Member Actions
 
 ```php
-<?php
-// in laravel tinker(console) or test
+// In Laravel tinker(console) or test
 $user = User::orderBy('id')->first(); // fetch any user you want to test authority rules on
 Auth::login($user);
 $project = Project::orderBy('id')->first(); // any model you want to test against
@@ -15,15 +14,13 @@ $authority->can('create', $project); // see if it returns the expected behavior 
 Note: this assumes that the model instance is being loaded properly. If you are only using `authorizeResource` it will not have an instance to work with so it will use the class.
 
 ```php
-<?php
 Authority::can('create', 'Project');
 ```
 
 ## Debugging index Action
 
 ```php
-<?php
-// in laravel tinker(console) or test
+// In Laravel tinker(console) or test
 $user = User::orderBy('id')->first(); // fetch any user you want to test authority rules on
 Auth::login($user);
 $authority = App::make('authority');
@@ -36,8 +33,33 @@ Project::query()->toSql(); // see what the generated SQL looks like to help dete
 
 If you think the `Efficiently\AuthorityController\Exceptions\AccessDenied` exception is being raised and you are not sure why, you can log this behavior to help debug what is triggering it.
 
+### For Laravel 5.0
+
 ```php
-<?php
+// in app/Exceptions/Handler.php
+
+  /**
+   * Render an exception into an HTTP response.
+   *
+   * @param  \Illuminate\Http\Request  $request
+   * @param  \Exception  $e
+   * @return \Illuminate\Http\Response
+   */
+	public function render($request, Exception $exception)
+    {
+        if ($exception instanceof \Efficiently\AuthorityController\Exceptions\AccessDenied) {
+            $msg = $exception->getMessage();
+            \Log::info("Access denied on ".$exception->action." ".print_r($exception->subject), true);
+            //...
+        }
+        //...
+    }
+    //code...
+```
+
+### For Laravel 4.*
+
+```php
 // in app/start/global.php
 App::error(function(Efficiently\AuthorityController\Exceptions\AccessDenied $exception, $code, $fromConsole)
 {
@@ -45,6 +67,8 @@ App::error(function(Efficiently\AuthorityController\Exceptions\AccessDenied $exc
     // ...
 });
 ```
+
+***
 
 ## Issue Tracker
 
