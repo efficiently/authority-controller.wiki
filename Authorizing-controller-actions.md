@@ -1,7 +1,6 @@
 You can use the `authorize` method to manually handle authorization in a controller action. This will raise a `Efficiently\AuthorityController\Exceptions\AccessDenied` exception when the user does not have permission. See [[Exception Handling]] for how to react to this.
 
 ```php
-<?php
 public function show($id)
 {
     $this->project = Project::find($id);
@@ -12,8 +11,7 @@ public function show($id)
 However that can be tedious to apply to each action. Instead you can use the `loadAndAuthorizeResource()` method in your controller to load the resource into an instance variable and authorize it automatically for every action in that controller.
 
 ```php
-<?php
-class ProductsController extends \BaseController
+class ProductsController extends BaseController
 {
     public function __construct() 
     {
@@ -25,8 +23,7 @@ class ProductsController extends \BaseController
 This is the same as calling `loadResource()` and `authorizeResource()` because they are two separate steps and you can choose to use one or the other.
 
 ```php
-<?php
-class ProductsController extends \BaseController
+class ProductsController extends BaseController
 {
     public function __construct() 
     {
@@ -43,8 +40,7 @@ Also see [[Controller Authorization Example]], [[Ensure Authorization]] and [[No
 By default this will apply to **every action** in the controller even if it is not one of the 7 RESTful actions. The action name will be passed in when authorizing. For example, if we have a `discontinue` action on `ProductsController` it will have this behavior.
 
 ```php
-<?php
-class ProductsController extends \BaseController
+class ProductsController extends BaseController
 {
     public function __construct() 
     {
@@ -63,7 +59,6 @@ class ProductsController extends \BaseController
 You can specify which actions to affect using the `except` and `only` options, just like a `beforeFilter`.
 
 ```php
-<?php
 $this->loadAndAuthorizeResource(['only' => ['index', 'show']]);
 ```
 
@@ -74,7 +69,6 @@ $this->loadAndAuthorizeResource(['only' => ['index', 'show']]);
 The index action will automatically set `$this->products` to `Product::get()` or `Product::$options['collectionScope']()->get()`.
 
 ```php
-<?php
 public function index()
 {
     // $this->products automatically set to Product::get(); which is equivalent to Product::all();
@@ -83,10 +77,10 @@ public function index()
 
 If you want custom find options such as `join` or `with` or pagination, you can create a scope in your model:
 
+### For Laravel 5.0
 ```php
-<?php
-// app/models/Product.php
-class Product extends Eloquent
+// app/Product.php
+class Product extends Model
 {
     public function scopePopular($query)
     {
@@ -95,8 +89,8 @@ class Product extends Eloquent
 
 }
 
-// app/controllers/ProductsController.php
-class ProductsController extends \BaseController
+// app/Http/Controllers/ProductsController.php
+class ProductsController extends Controller
 {
     public function __construct() 
     {
@@ -110,10 +104,39 @@ class ProductsController extends \BaseController
 }
 ```
 
+### For Laravel 4.*
+
+```php
+// app/models/Product.php
+class Product extends Eloquent
+{
+    public function scopePopular($query)
+    {
+        return $query->where('votes', '>', 100);
+    }
+
+}
+
+// app/controllers/ProductsController.php
+class ProductsController extends BaseController
+{
+    public function __construct() 
+    {
+        $this->loadAndAuthorizeResource(['collectionScope' => 'scopePopular']);
+    }
+
+    public function index()
+    {
+        // $this->products automatically set to Product::popular()->get();
+    }
+}
+```
+
+***
+
 You can pass parameters in `collectionScope` option with an array. For example:
 
 ```php
-<?php
 $this->loadAndAuthorizeResource(['collectionScope' => ['scopeOfType', 'published']]); // will use Product::ofType('published')->get();
 ```
 
@@ -124,7 +147,6 @@ The `$this->products` variable will not be set initially if you are only using a
 These member actions simply fetch the record directly.
 
 ```php
-<?php
 public function show($id)
 {
     // $this->product; automatically set to Product::find($id);
@@ -136,8 +158,7 @@ public function show($id)
 These builder actions will initialize the resource with the attributes in the conditional callback. For example, if we have this `allow` definition.
 
 ```php
-<?php
-$this->authorize('manage', 'Product', function($self, $project) {
+$this->authorize('manage', 'Product', function ($self, $project) {
     return $project->discontinued === false;
 });
 ```
@@ -145,7 +166,6 @@ $this->authorize('manage', 'Product', function($self, $project) {
 Then the product will be built with that attribute in the controller.
 
 ```php
-<?php
 $this->product = new Product(['discontinued' => false]);
 ```
 
@@ -158,8 +178,7 @@ The attributes are then overridden by whatever is passed by the user in `$this->
 If the model is named differently than the controller than you may explicitly name the model that should be loaded; however, you must specify that it is not a parent in a nested routing situation, ie:
 
 ```php
-<?php
-class ArticlesController extends \BaseController
+class ArticlesController extends BaseController
 {
     public function __construct() 
     {
@@ -171,8 +190,7 @@ class ArticlesController extends \BaseController
 If the model class is namespaced differently than the controller you will need to specify the `class` option.
 
 ```php
-<?php
-class ArticlesController extends \BaseController
+class ArticlesController extends BaseController
 {
     public function __construct() 
     {
@@ -187,8 +205,7 @@ class ArticlesController extends \BaseController
 If you want to fetch a resource by something other than `id` it can be done so using the `findBy` option.
 
 ```php
-<?php
-class ArticlesController extends \BaseController
+class ArticlesController extends BaseController
 {
     public function __construct() 
     {
@@ -203,8 +220,7 @@ class ArticlesController extends \BaseController
 If you want to fetch a resource who has a custom primary key, other than `id`, it can be done so using the `idParam` option.
 
 ```php
-<?php
-class ArticlesController extends \BaseController
+class ArticlesController extends BaseController
 {
     public function __construct() 
     {
@@ -218,8 +234,7 @@ class ArticlesController extends \BaseController
 The resource will only be loaded into an instance variable if it hasn't been already. This allows you to easily override how the loading happens in a separate `beforeFilter`.
 
 ```php
-<?php
-class BooksController extends \BaseController
+class BooksController extends BaseController
 {
     public function __construct() 
     {
@@ -241,7 +256,6 @@ It is important that any custom loading behavior happens **before** the call to 
 Adding `authorizeResource` will make a before filter which calls `authorize`, passing the resource instance variable if it exists. If the instance variable isn't set (such as in the index action) it will pass in the class name. For example, if we have a `ProductsController` it will do this before each action.
 
 ```php
-<?php
 $this->authorize(params['action'], ($this->product ? $this->product : 'Product'));
 ```
 
@@ -256,7 +270,6 @@ Also see [[Nested Resources]] and [[Non RESTful Controllers]].
 If you ever update a User record which may be the current user, it will make the current authority for that request stale. This means any `can` checks will use the user record before it was updated. You will need to reset the `currentAuthority` instance so it will be reloaded. Do the same for the `currentUser` if you are caching that too.
 
 ```php
-<?php
 if ($this->user->update(params['user'])) {
     $this->getCurrentAuthority()->setCurrentUser(null);
     $this->setCurrentAuthority(null);
