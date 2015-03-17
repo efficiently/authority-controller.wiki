@@ -247,7 +247,7 @@ $this->authorize(params['action'], ($this->product ? $this->product : 'Product')
 
 ## More info
 
-For additional information see the [`loadResource`](https://github.com/efficiently/authority-controller/blob/1.2.4/src/Efficiently/AuthorityController/ControllerAdditions.php#L92) and [`authorizeResource`](https://github.com/efficiently/authority-controller/blob/1.2.4/src/Efficiently/AuthorityController/ControllerAdditions.php#L230) methods in the PHPDoc.
+For additional information see the PHPDoc blocks of the [`loadResource()`](https://github.com/efficiently/authority-controller/blob/1.2.4/src/Efficiently/AuthorityController/ControllerAdditions.php#L92) and [`authorizeResource()`](https://github.com/efficiently/authority-controller/blob/1.2.4/src/Efficiently/AuthorityController/ControllerAdditions.php#L230) methods.
 
 Also see [[Nested Resources]] and [[Non RESTful Controllers]].
 
