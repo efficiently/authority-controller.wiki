@@ -247,7 +247,7 @@ $this->authorize(params['action'], ($this->product ? $this->product : 'Product')
 
 ## More info
 
-For additional information see the `loadResource` and `authorizeResource` methods in the [[PHPDoc|http://phpdoc.info/projects/efficiently/authority-controller]].
+For additional information see the [`loadResource`](https://github.com/efficiently/authority-controller/blob/1.2.4/src/Efficiently/AuthorityController/ControllerAdditions.php#L92) and [`authorizeResource`](https://github.com/efficiently/authority-controller/blob/1.2.4/src/Efficiently/AuthorityController/ControllerAdditions.php#L230) methods in the PHPDoc.
 
 Also see [[Nested Resources]] and [[Non RESTful Controllers]].
 
@@ -257,7 +257,7 @@ If you ever update a User record which may be the current user, it will make the
 
 ```php
 <?php
-if($this->user->update(params['user'])) {
+if ($this->user->update(params['user'])) {
     $this->getCurrentAuthority()->setCurrentUser(null);
     $this->setCurrentAuthority(null);
     // ...
