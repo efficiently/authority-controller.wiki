@@ -1,8 +1,8 @@
 To use translations in your app define some PHP like this:
 
 ```php
-<?php
-// app/lang/en/messages.php
+// resources/lang/en/messages.php # For Laravel 5.0
+// app/lang/en/messages.php # For Laravel 4.*
 return [
 	'unauthorized' => [
 		'manage' => [
@@ -15,16 +15,16 @@ return [
 If you want to customize messages for some model or even for some authority rule define translation like this:
 
 ```php
-<?php
-// app/config/packages/efficiently/authority-controller/config.php
+// config/authority-controller.php # For Laravel 5.0
+// app/config/packages/efficiently/authority-controller/config.php # For Laravel 4.*
 ...
 $authority->allow('store', 'Article');
 ...
 ```
 
 ```php
-<?php
-// app/lang/en/messages.php
+// resources/lang/en/messages.php # For Laravel 5.0
+// app/lang/en/messages.php # For Laravel 4.*
 return [
 	'unauthorized' => [
 		'store' => [
@@ -38,16 +38,16 @@ return [
 Also translations is available for your custom authority rules:
 
 ```php
-<?php
-// app/config/packages/efficiently/authority-controller/config.php
+// config/authority-controller.php # For Laravel 5.0
+// app/config/packages/efficiently/authority-controller/config.php # For Laravel 4.*
 ...
 $authority->allow('vote', 'Article');
 ...
 ```
 
 ```php
-<?php
-// app/lang/en/messages.php
+// resources/lang/en/messages.php # For Laravel 5.0
+// app/lang/en/messages.php # For Laravel 4.*
 return [
 	'unauthorized' => [
 		'vote' => [
@@ -61,8 +61,8 @@ return [
 Finally you may use `action`(which contain authority rule like 'store') and `subject`(for example 'article') variables in your translation:
 
 ```php
-<?php
-// app/lang/en/messages.php
+// resources/lang/en/messages.php # For Laravel 5.0
+// app/lang/en/messages.php # For Laravel 4.*
 return [
 	'unauthorized' => [
 		'manage' => [
