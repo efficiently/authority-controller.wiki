@@ -3,8 +3,8 @@ When you define a user's authority rules for a given model, you are not restrict
 For example, in [[Role Based Authorization]] I showed you how to define separate roles for a given user. However, you don't want all users to be able to assign roles, only admins. How do you set these fine-grained controls? Well you need to come up with a new action name. Let's call it `assignRoles`.
 
 ```php
-<?php
-// in app/config/packages/efficiently/authority-controller/config.php
+// in config/authority-controller.php # For Laravel 5.0
+// in app/config/packages/efficiently/authority-controller/config.php # For Laravel 4.*
 if ($user->hasRole('admin')) {
     $this->allow('assignRoles', 'User');
 }
@@ -20,7 +20,6 @@ We can then check if the user has permission to assign roles when displaying the
 ```
 
 ```php
-<?php
 // UsersController.php
 public function update()
 {
