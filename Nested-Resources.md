@@ -3,8 +3,8 @@ Let's say we have nested resources set up in our routes.
 If you don't know what it is, read this short [tutorial](http://atomicplayboy.net/blog/2013/06/19/nested-resource-controllers-in-laravel/).
 
 ```php
-<?php
-// app/routes.php
+// app/Http/routes.php # For Laravel 5.0
+// app/routes.php # For Laravel 4.*
 Route::resource('projects', 'ProjectsController');
 Route::resource('projects.tasks', 'TasksController');
 ```
@@ -12,8 +12,7 @@ Route::resource('projects.tasks', 'TasksController');
 We can then tell AuthorizeController to load the project and then load the task through that.
 
 ```php
-<?php
-class TasksController extends \BaseController
+class TasksController extends BaseController
 {
     function __construct() 
     {
@@ -32,8 +31,7 @@ If the resource name (`project` in this case) does not match the controller then
 It's also possible to nest through a method, this is commonly the `$this->getCurrentUser()` method.
 
 ```php
-<?php
-class ProjectsController extends \BaseController
+class ProjectsController extends BaseController
 {
     function __construct() 
     {
@@ -49,8 +47,7 @@ Here everything will be loaded through the `$this->getCurrentUser()->projects()`
 The parent resource is required to be present and it will raise an exception if the parent is ever `null`. If you want it to be optional (such as with shallow routes), add the `'shallow' => true` option to the child.
 
 ```php
-<?php
-class TasksController extends \BaseController
+class TasksController extends BaseController
 {
     function __construct() 
     {
@@ -65,8 +62,7 @@ class TasksController extends \BaseController
 What if each project only had one task through a `hasOne` association? To set up singleton resources you can use the `singleton` option.
 
 ```php
-<?php
-class TasksController extends \BaseController
+class TasksController extends BaseController
 {
     function __construct() 
     {
@@ -83,7 +79,6 @@ It will then use the `$this->project->task()` and `$this->project->task()->assoc
 Let's say tasks can either be assigned to a Project or an Event through a polymorphic association. An array can be passed into the `through` option and it will use the first one it finds.
 
 ```php
-<?php
 $this->loadResource('project');
 $this->loadResource('event');
 $this->loadAndAuthorizeResource('task', ['through' => ['project', 'event']]);
@@ -92,7 +87,6 @@ $this->loadAndAuthorizeResource('task', ['through' => ['project', 'event']]);
 Here it will check both the `$this->project` and `$this->event` variables and fetch the task through whichever one exists. Note that this is only loading the parent model, if you want to authorize the parent you will need to do it through a beforeFilter because there is special logic involved.
 
 ```php
-<?php
 function __construct() 
 {
     $this->beforeFilter(function() {
@@ -108,9 +102,8 @@ Sometimes the child permissions are closely tied to the parent resource. For exa
 This will happen automatically due to the `$this->project` instance being authorized in the nesting. However it's still a good idea to restrict the tasks separately. You can do so by going through the project association.
 
 ```php
-<?php
-// in config file
-$this->allow('manage', 'Task', function($self, $project) {
+// in the authority-controller config file
+$this->allow('manage', 'Task', function ($self, $project) {
     return $project->user_id == $self->user()->id;
 });
 ```
