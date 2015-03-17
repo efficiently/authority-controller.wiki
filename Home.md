@@ -2,7 +2,7 @@
 
 * [Laravel 5.0 sample application with AuthorityController](https://github.com/efficiently/laravel_authority-controller_app/tree/2.0)
 * [Laravel 4.2 sample application with AuthorityController](https://github.com/efficiently/laravel_authority-controller_app)
-* [[README|http://github.com/efficiently/authority-controller/#readme]]
+* [[README|http://github.com/efficiently/authority-controller/tree/2.0#readme]]
 * [[Defining Authority rules]]
 * [[Checking Authority rules]]
 * [[Authorizing Controller Actions]]
