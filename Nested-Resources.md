@@ -1,6 +1,6 @@
 Let's say we have nested resources set up in our routes.
 
-If you don't know what it is, read this short [tutorial](http://atomicplayboy.net/blog/2013/06/19/nested-resource-controllers-in-laravel/).
+If you don't know what it is, read this short [tutorial](http://web.archive.org/web/20140701104542/http://atomicplayboy.net/blog/2013/06/19/nested-resource-controllers-in-laravel).
 
 ```php
 // app/Http/routes.php # For Laravel 5.0
