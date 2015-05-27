@@ -27,7 +27,7 @@ Authority::can('update', 'Comment'); //-> true
 
 You are not restricted to just the 7 RESTful actions, you can use any action name. See [[Custom Actions]] for details.
 
-Please note that if you are changing the default `aliasedActions`, the original actions associated with the alias will NOT be removed.  For example, following statement will not have any change on the alias :read, which points to :show and :index:
+Please note that if you are changing the default `aliasedActions`, the original actions associated with the alias will NOT be removed.  For example, following statement will not have any change on the alias :read, which points to `show` and `index`:
 
 ```php
 $authority->addAlias('read', 'show'); //this will have no change on the alias 'read'!
